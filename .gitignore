@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+env/
+*.egg-info/
+
+# Runtime output
+screenshots/
+
+# Editor / local tool config (contains machine-specific paths)
+.vscode/
+pyrefly.toml
+
+# OS
+Thumbs.db
+.DS_Store
