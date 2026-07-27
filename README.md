@@ -76,7 +76,7 @@ so a slow model inference never blocks camera reads or UI rendering.
 ## Installation
 
 ```bash
-git clone https://github.com/<your-username>/realtime-emotion-analyzer.git
+git clone https://github.com/mrctnd/realtime-emotion-analyzer.git
 cd realtime-emotion-analyzer
 
 python -m venv .venv
