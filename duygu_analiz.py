@@ -20,9 +20,10 @@ Kontroller:
   H       : Duygu geçmişi grafiğini göster/gizle
   R       : İstatistikleri sıfırla (kamera hata ekranında: yeniden bağlan)
 
-Çalıştırma:
-  calistir.bat                      Doğru Python sürümünü otomatik seçer (önerilen)
-  py -3.12 duygu_analiz.py          Paketlerin kurulu olduğu sürümle çalıştır
+Kurulum ve çalıştırma:
+  kur.bat                           Tek tıkla kurulum: .venv + tüm paketler (ilk kez)
+  calistir.bat                      Uygulamayı başlatır; gerekirse kurulumu da yapar
+  py -3.12 duygu_analiz.py          Paketlerin kurulu olduğu sürümle elle çalıştır
 
 Komut satırı seçenekleri:
   --kamera 1              Farklı kamera indeksi kullan
@@ -57,14 +58,16 @@ _EKSIK_PAKET_MESAJI = """
 Bu betik su anda su Python yorumlayicisi ile calisiyor:
   {yorumlayici}
 
-Cozum - eksik paketleri AYNI yorumlayiciya kurun:
+EN KOLAY COZUM - proje klasorundeki kur.bat dosyasina cift tiklayin.
+Gerekli her seyi izole bir .venv ortamina otomatik kurar; ardindan
+uygulamayi calistir.bat ile baslatin.
+
+Elle kurmak isterseniz - eksik paketleri AYNI yorumlayiciya kurun:
   "{yorumlayici}" -m pip install -r requirements.txt
 
 Windows'ta birden fazla Python kuruluysa dogru surumu secmek icin:
   py -3.12 -m pip install -r requirements.txt
   py -3.12 duygu_analiz.py
-
-Ya da proje klasorundeki calistir.bat dosyasini cift tiklayin.
 """
 
 try:

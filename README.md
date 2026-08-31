@@ -19,6 +19,10 @@ HUD overlay, session statistics, and an emotion history graph — built with
 </p>
 </details>
 
+> **Just want to run it?**
+> Download the ZIP, double-click **`kur.bat`** once, then **`calistir.bat`**.
+> No Python setup, no pip commands — see [Installation](#installation).
+
 ## Features
 
 - **Real-time emotion detection** for 7 emotions (happy, sad, angry, fear, surprise,
@@ -38,6 +42,9 @@ HUD overlay, session statistics, and an emotion history graph — built with
 - **Session analytics**: live emotion distribution panel and a 100-frame
   emotion history chart
 - **Screenshot capture, mirror mode, and session reset**, all via hotkeys
+- **One-click setup**: `kur.bat` builds an isolated environment, installs every
+  dependency and warms the model cache; `calistir.bat` runs it — and falls back
+  to running the setup itself if the packages are missing
 
 ## How it works
 
@@ -69,31 +76,66 @@ so a slow model inference never blocks camera reads or UI rendering.
 - Windows 10/11 (uses DirectShow/Media Foundation for camera access and a
   Win32 call to fix the window title; the core pipeline is otherwise
   cross-platform)
-- Python **3.9 – 3.12** (3.12 recommended — MediaPipe/TensorFlow wheels may
-  not yet support newer versions)
+- Python **3.9 – 3.12**, 3.12 recommended — but you don't have to pick one
+  yourself: `kur.bat` finds a suitable interpreter, and tells you where to get
+  one if none is installed
 - A webcam (or a video file, see [Usage](#usage))
+- ~1 GB of disk space and an internet connection for the first setup
+  (TensorFlow and the model weights)
 
 ## Installation
+
+### Windows — one-click setup (recommended)
+
+No Python experience required. Three steps:
+
+1. **Get the project.** Click the green **Code** button at the top of this page
+   → **Download ZIP**, then right-click the ZIP → *Extract All* (put it
+   somewhere simple, like `C:\duygu-analizi` or your Desktop).
+   Prefer git? `git clone https://github.com/mrctnd/realtime-emotion-analyzer.git`
+2. **Double-click `kur.bat`.** It creates an isolated `.venv` environment,
+   installs every dependency into it, and pre-downloads the emotion model so
+   the first launch is fast. Nothing is installed system-wide and your other
+   Python projects are untouched. Expect 5–15 minutes on the first run.
+3. **Double-click `calistir.bat`.** The app opens.
+
+That's it. A few things the scripts handle for you:
+
+| Situation | What happens |
+|---|---|
+| Python isn't installed | `kur.bat` stops with the exact download link and the one checkbox you must tick during Python's installer (*Add python.exe to PATH*) |
+| You have several Python versions | The right one (3.12 → 3.9) is picked automatically |
+| You skipped `kur.bat` | `calistir.bat` notices the missing packages and runs the setup itself |
+| Setup was interrupted | Just run `kur.bat` again — it resumes and only installs what's missing |
+| You already installed the packages globally | `calistir.bat` detects and uses that interpreter, no `.venv` needed |
+
+To update later, download/pull the new version and run `kur.bat` once more.
+
+### Manual install (any OS, or if you prefer a shell)
 
 ```bash
 git clone https://github.com/mrctnd/realtime-emotion-analyzer.git
 cd realtime-emotion-analyzer
 
 python -m venv .venv
-.venv\Scripts\activate
+.venv\Scripts\activate        # Windows
+# source .venv/bin/activate    # macOS / Linux
 
 pip install -r requirements.txt
+python duygu_analiz.py
 ```
-
-> If you have multiple Python versions installed on Windows and aren't sure
-> which one has the dependencies, just double-click **`calistir.bat`** — it
-> automatically finds a working interpreter and launches the app.
 
 ## Usage
 
+Double-click `calistir.bat`, or from a terminal:
+
 ```bash
-python duygu_analiz.py
+calistir.bat            # Windows — uses the environment kur.bat created
+python duygu_analiz.py  # if you installed the packages yourself
 ```
+
+Both accept the same flags — `calistir.bat` passes everything straight
+through, e.g. `calistir.bat --kamera 1`.
 
 | Flag | Description | Default |
 |---|---|---|
@@ -107,7 +149,7 @@ python duygu_analiz.py
 No webcam handy? Test the full pipeline against a video file:
 
 ```bash
-python duygu_analiz.py --kaynak sample.mp4
+calistir.bat --kaynak sample.mp4
 ```
 
 ### Controls
@@ -124,8 +166,9 @@ python duygu_analiz.py --kaynak sample.mp4
 
 ```
 .
-├── duygu_analiz.py     # Main application (capture, inference, UI — single file)
-├── calistir.bat         # Windows launcher: finds a working Python and runs the app
+├── kur.bat              # One-click setup: venv + dependencies + model cache
+├── calistir.bat         # Launcher: finds a working Python (or installs it all) and runs the app
+├── duygu_analiz.py      # Main application (capture, inference, UI — single file)
 ├── requirements.txt
 ├── models/
 │   ├── face_detection_yunet_2023mar.onnx
@@ -136,10 +179,28 @@ python duygu_analiz.py --kaynak sample.mp4
 
 ## Troubleshooting
 
+**"Python bulunamadi" / setup can't find Python**
+Install Python 3.12 from
+[python.org](https://www.python.org/downloads/release/python-3129/) — on the
+installer's first screen, tick **Add python.exe to PATH** before clicking
+*Install Now*. Then run `kur.bat` again.
+
+**Setup fails while installing packages**
+Re-run `kur.bat`; pip resumes and only fetches what's missing. If it keeps
+failing: check your connection (a corporate network or VPN often blocks
+PyPI), and make sure your Python is 3.12 or older — TensorFlow/MediaPipe
+wheels may not exist yet for the newest releases. As a last resort, delete
+the `.venv` folder and run `kur.bat` from scratch.
+
+**Windows SmartScreen / antivirus blocks the `.bat` file**
+Right-click the file → *Properties* → tick **Unblock** → *OK*. This happens
+to any script downloaded from the internet.
+
 **Window doesn't open at all**
-Make sure the interpreter running the script actually has the dependencies
-installed (`pip install -r requirements.txt`) — if you have several Python
-installs, run with the exact one you installed into, or use `calistir.bat`.
+Start the app with `calistir.bat` rather than by running the `.py` directly —
+it guarantees the interpreter it uses actually has the dependencies. If you
+launched it manually, make sure that exact interpreter has them
+(`pip install -r requirements.txt`).
 
 **"Görüntü kaynağı açılamadı" / camera won't open**
 The app now shows this as an in-window screen instead of failing silently,
